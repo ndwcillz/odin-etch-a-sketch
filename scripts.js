@@ -2,11 +2,27 @@ const gridContainer = document.querySelector("#container");
 const submitButton = document.querySelector("#submit-button");
 const gridInput = document.querySelector("#grid-input");
 
+let mode = "normal";
+let gridValue = 16;
+
+document.querySelector("#normal-button").addEventListener("click", () => {
+    mode = "normal";
+});
+
+document.querySelector("#rainbow-button").addEventListener("click", () => {
+    mode = "rainbow";
+});
+
+document.querySelector("#opacity-button").addEventListener("click", () => {
+    mode = "opacity";
+});
+
+
 function createSquare(gridSize) {
 
     gridContainer.innerHTML = "";
 
-    const squareSize = 560.0 / gridSize;
+    const squareSize = 640.0 / gridSize;
 
     for (let i = 0; i < gridSize * gridSize; i++) {
         const gridSquare = document.createElement("div");
@@ -21,17 +37,35 @@ function createSquare(gridSize) {
         gridContainer.appendChild(gridSquare);
 
         gridSquare.addEventListener("mouseover", () => {
-            gridSquare.style.backgroundColor = "#333";
+            if (mode === "normal") {
+                gridSquare.style.backgroundColor = "#333";
+            } else if (mode === "rainbow") {
+                const r = Math.floor(Math.random() * 256);
+                const g = Math.floor(Math.random() * 256);
+                const b = Math.floor(Math.random() * 256);
+
+                gridSquare.style.backgroundColor = "rgb(" + r + "," + g + "," + b + ")";
+            } else {
+                let currentOpacity = parseFloat(gridSquare.dataset.opacity) || 0;
+
+                currentOpacity = Math.min(currentOpacity + 0.1, 1);
+
+                gridSquare.dataset.opacity = currentOpacity;
+                
+                gridSquare.style.backgroundColor = "rgba(0,0,0," + currentOpacity + ")";
+            }
+            
         });
     }
 }
 
-createSquare(16);
+createSquare(gridValue);
 
 submitButton.addEventListener("click", () => {
 
     let newSize = parseInt(gridInput.value);
 
+    gridValue = newSize;
     if (newSize < 2 || newSize > 100 || isNaN(newSize)) {
         alert("Please enter a valid grid size (2-100).");
         gridInput.value = 16;
