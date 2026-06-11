@@ -17,19 +17,22 @@ document.querySelector("#opacity-button").addEventListener("click", () => {
     mode = "opacity";
 });
 
+document.querySelector("#reset-button").addEventListener("click", () => {
+    createSquare(gridValue);
+});
 
 function createSquare(gridSize) {
 
     gridContainer.innerHTML = "";
 
-    const squareSize = 640.0 / gridSize;
+    const squareSize = 640/gridSize;
 
     for (let i = 0; i < gridSize * gridSize; i++) {
         const gridSquare = document.createElement("div");
 
         gridSquare.style.width = squareSize + "px";
         gridSquare.style.height = squareSize + "px";
-        gridSquare.style.border = "1px solid black";
+        
         gridSquare.style.margin = "0px";
         gridSquare.style.padding = "0px";
 

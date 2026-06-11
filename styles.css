@@ -20,14 +20,15 @@ body {
     flex-wrap: wrap;
     width: 640px;
     height: 640px;
-    outline: 4px solid black;
+    outline: 6px solid black;
+
+    border-radius: 4px;
 
     margin: 0px;
     padding: 0px;
+}
 
-    justify-content: space-around;
-    align-content: space-around;
 
-  
-
+.grid-square {
+    outline: 1px solid black;
 }
